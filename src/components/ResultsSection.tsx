@@ -161,7 +161,7 @@ export function ResultsSection() {
   return (
     <section id="results" className="py-4 sm:py-6">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="border-t border-[#0B1222]/8 dark:border-[#FBF9F5]/10 py-16 sm:py-20">
+        <div className="border-t border-[#0B1222]/8 dark:border-[#FBF9F5]/10 py-11 sm:py-20">
           <motion.div
             initial={{opacity: 0, y: 24}}
             whileInView={{opacity: 1, y: 0}}

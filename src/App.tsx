@@ -25,7 +25,7 @@ function HomePage() {
     <>
       <Hero />
       <TrustBar />
-      <ServicesSection />
+      <ServicesSection limit={4} showViewAllCta />
       <HowItWorksSection />
       <ResultsSection />
       <TeamSection />

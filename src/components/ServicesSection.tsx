@@ -1,13 +1,22 @@
-import {ArrowUpRight} from 'lucide-react';
+import {ArrowRight, ArrowUpRight} from 'lucide-react';
 import {motion} from 'motion/react';
 import {siteConfig} from '../config/siteConfig';
 import {useLanguage} from '../context/LanguageContext';
+import {useRouter} from '../context/RouterContext';
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  limit?: number;
+  showViewAllCta?: boolean;
+}
+
+export function ServicesSection({limit, showViewAllCta = false}: ServicesSectionProps) {
   const {t} = useLanguage();
+  const {navigate} = useRouter();
+  const visibleServices =
+    typeof limit === 'number' ? siteConfig.services.slice(0, limit) : siteConfig.services;
 
   return (
-    <section id="services" className="py-16 sm:py-22">
+    <section id="services" className="py-12 sm:py-22">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{opacity: 0, y: 24}}
@@ -29,8 +38,8 @@ export function ServicesSection() {
           </p>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
-          {siteConfig.services.map((service, index) => {
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-6">
+          {visibleServices.map((service, index) => {
             const isFeatured = Boolean(service.featured);
             const localized = t.services.items[index];
             return (
@@ -111,6 +120,31 @@ export function ServicesSection() {
             );
           })}
         </div>
+
+        {showViewAllCta && (
+          <motion.div
+            initial={{opacity: 0, y: 18}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true, amount: 0.3}}
+            transition={{duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1]}}
+            className="mt-8 flex justify-center sm:mt-10"
+          >
+            <a
+              href="/services"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/services');
+              }}
+              className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#C59B43]/40 bg-[#0B1222] px-7 py-3.5 text-sm font-medium text-[#FBF9F5] shadow-sm transition-colors duration-200 hover:bg-[#142038] dark:border-[#D6B260]/40 dark:bg-[#D6B260] dark:text-[#0B1222] dark:hover:bg-[#e1c279] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9C7625]"
+            >
+              <span>{t.aboutPage.exploreServices}</span>
+              <ArrowRight
+                className="h-4 w-4 text-[#D6B260] transition-transform duration-200 group-hover:translate-x-0.5 dark:text-[#0B1222]"
+                aria-hidden="true"
+              />
+            </a>
+          </motion.div>
+        )}
       </div>
     </section>
   );

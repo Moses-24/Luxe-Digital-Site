@@ -106,10 +106,10 @@ export const siteConfig = {
     {
       id: 'amazon',
       name: 'Amazon',
-      imageUrl: '/assets/aistudio/amaznew_025a2890.png',
+      imageUrl: '/assets/aistudio/amazon_logo_full.png',
       imageAlt: 'Amazon',
-      frameClass: 'h-[48px] sm:h-[54px] w-[108px] sm:w-[122px] overflow-hidden',
-      imgClass: 'h-[46px] sm:h-[52px] w-auto max-w-none shrink-0',
+      frameClass: 'h-[48px] sm:h-[54px] w-[114px] sm:w-[128px]',
+      imgClass: 'w-[114px] sm:w-[128px] h-auto max-w-none shrink-0 translate-y-[2px]',
     },
     {
       id: 'barnes-and-noble',
